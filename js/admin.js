@@ -32,7 +32,7 @@ function render(cfg) {
   const known = new Set(cfg.known || []);
   list.innerHTML = '';
   if (!apps.length) {
-    list.innerHTML = '<li class="muted">No apps found yet. Add a link to this form in a repo, then rescan.</li>';
+    list.innerHTML = '<li class="muted">No apps found yet. Add a link to this form in a repo, then rescan.<br>还没有找到应用。先在仓库里加上本表单的链接，再重新扫描。</li>';
   }
   for (const a of apps) {
     const li = document.createElement('li');
@@ -64,7 +64,7 @@ function render(cfg) {
 }
 
 async function open() {
-  setStatus('Loading…');
+  setStatus('Loading… 正在载入…');
   try {
     const [all, cfg] = await Promise.all([
       fetch('apps.json', { cache: 'no-cache' }).then((r) => r.json()),
@@ -72,7 +72,7 @@ async function open() {
     ]);
     apps = all.apps || [];
     document.getElementById('scanned').textContent = all.generated
-      ? `Last scan: ${new Date(all.generated).toLocaleString()}.` : '';
+      ? `Last scan 上次扫描: ${new Date(all.generated).toLocaleString()}` : '';
     render(cfg);
     login.hidden = true;
     settings.hidden = false;
@@ -84,9 +84,9 @@ async function open() {
       login.hidden = false;
       settings.hidden = true;
       setStatus('');
-      alertLogin('Wrong password.');
+      alertLogin('Wrong password. 密码错误。');
     } else {
-      alertLogin(`Couldn't reach the backend: ${e.message}`);
+      alertLogin(`Couldn't reach the backend. 无法连接后台。${e.message}`);
     }
   }
 }
@@ -111,15 +111,15 @@ login.addEventListener('submit', (ev) => {
 settings.addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const email = toEmail.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus('Please enter a valid email.', 'error');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus('Please enter a valid email. 请输入有效的电子邮箱。', 'error');
   const enabled = [...list.querySelectorAll('input:checked')].map((c) => c.value);
-  setStatus('Saving…');
+  setStatus('Saving… 正在保存…');
   try {
     const cfg = await api('saveSettings', { enabled, email, known: apps.map((a) => a.id) });
     render(cfg);
-    setStatus('Saved.', 'ok');
+    setStatus('Saved. 已保存。', 'ok');
   } catch (e) {
-    setStatus(`Not saved: ${e.message}`, 'error');
+    setStatus(`Not saved. 保存失败。${e.message}`, 'error');
   }
 });
 
@@ -134,12 +134,12 @@ document.getElementById('logout').addEventListener('click', () => {
 });
 
 document.getElementById('rescan').addEventListener('click', async () => {
-  setStatus('Starting scan…');
+  setStatus('Starting scan… 正在启动扫描…');
   try {
     await api('rescan');
-    setStatus('Scan started. New apps appear here in about two minutes (reload the page).', 'ok');
+    setStatus('Scan started. New apps appear here in about two minutes (reload the page). 扫描已开始，大约两分钟后刷新页面即可看到新应用。', 'ok');
   } catch (e) {
-    setStatus(`Couldn't start the scan: ${e.message}`, 'error');
+    setStatus(`Couldn't start the scan. 无法启动扫描。${e.message}`, 'error');
   }
 });
 

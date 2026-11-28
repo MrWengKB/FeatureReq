@@ -11,7 +11,7 @@
     gtag('config', 'G-LVJJ4GY9FC');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feature Request</title>
+  <title>Feature Request 功能建议</title>
   <meta name="description" content="Request a feature for one of Kevin's apps.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -19,38 +19,38 @@
 <body>
   <main class="card">
     <header>
-      <h1>Feature Request</h1>
-      <p class="muted">Not all wishes can be granted, but every one is read.</p>
+      <h1>Feature Request <span class="zh">功能建议</span></h1>
+      <p class="muted">Not all wishes can be granted, but every one is read.<br>不是每个愿望都能实现，但每一条都会被认真阅读。</p>
     </header>
 
     <form id="request-form" novalidate>
-      <label for="app">App</label>
+      <label for="app">App <span class="zh">应用</span></label>
       <select id="app" name="app" required>
-        <option value="">Loading apps…</option>
+        <option value="">Loading apps… 正在载入…</option>
       </select>
       <p id="app-link" class="hint" hidden></p>
 
-      <label for="email">Your email</label>
+      <label for="email">Your email <span class="zh">你的电子邮箱</span></label>
       <input id="email" name="email" type="email" autocomplete="email" maxlength="200"
              placeholder="you@example.com" required>
 
-      <label for="title">Title</label>
+      <label for="title">Title <span class="zh">标题</span></label>
       <input id="title" name="title" type="text" maxlength="150"
-             placeholder="A short summary of your idea" required>
+             placeholder="A short summary of your idea · 用一句话概括你的建议" required>
 
-      <label for="details">Request details</label>
+      <label for="details">Request details <span class="zh">详细说明</span></label>
       <div class="md-editor" id="editor">
         <div class="md-toolbar" role="toolbar" aria-label="Formatting">
-          <button type="button" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
-          <button type="button" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
-          <button type="button" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
-          <button type="button" data-cmd="link" title="Link (Ctrl+K)">🔗</button>
+          <button type="button" data-cmd="bold" title="Bold 粗体 (Ctrl+B)"><b>B</b></button>
+          <button type="button" data-cmd="italic" title="Italic 斜体 (Ctrl+I)"><i>I</i></button>
+          <button type="button" data-cmd="underline" title="Underline 下划线 (Ctrl+U)"><u>U</u></button>
+          <button type="button" data-cmd="link" title="Link 链接 (Ctrl+K)">🔗</button>
           <span class="spacer"></span>
-          <button type="button" class="tab" data-tab="write" aria-selected="true">Write</button>
-          <button type="button" class="tab" data-tab="preview" aria-selected="false">Preview</button>
+          <button type="button" class="tab" data-tab="write" aria-selected="true">Write 编辑</button>
+          <button type="button" class="tab" data-tab="preview" aria-selected="false">Preview 预览</button>
         </div>
         <textarea id="details" name="details" rows="9" maxlength="10000"
-                  placeholder="What would you like the app to do? Why would it help?" required></textarea>
+                  placeholder="What would you like the app to do? Why would it help?&#10;你希望这个应用增加什么功能？对你有什么帮助？" required></textarea>
         <div class="md-preview" hidden></div>
       </div>
 
@@ -60,13 +60,13 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
 
       <div class="actions">
-        <button type="button" id="cancel" class="btn ghost">Cancel</button>
-        <button type="button" id="clear" class="btn ghost">Clear</button>
-        <button type="submit" id="submit" class="btn primary">Submit</button>
+        <button type="button" id="cancel" class="btn ghost">Cancel 取消</button>
+        <button type="button" id="clear" class="btn ghost">Clear 清空</button>
+        <button type="submit" id="submit" class="btn primary">Submit 提交</button>
       </div>
     </form>
   </main>
-  <footer><a href="admin.html">Admin</a></footer>
+  <footer><a href="admin.html">Admin 管理</a></footer>
   <script type="module" src="js/visitor.js"></script>
 </body>
 </html>

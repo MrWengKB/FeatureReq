@@ -52,6 +52,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; }
 header { margin-bottom: 20px; }
 .muted { color: var(--muted); margin: 0; }
 label { display: block; font-weight: 600; margin: 18px 0 6px; }
+.zh { margin-left: 0.3em; font-weight: 500; opacity: 0.8; }
 input[type="email"], input[type="text"], input[type="password"], select, textarea {
   width: 100%;
   font: inherit;

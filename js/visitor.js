@@ -32,12 +32,12 @@ async function loadApps() {
 
   select.innerHTML = '';
   if (!apps.length) {
-    select.append(new Option('No apps are taking requests right now', ''));
+    select.append(new Option('No apps are taking requests right now · 暂时没有接受建议的应用', ''));
     select.disabled = true;
     submitBtn.disabled = true;
     return;
   }
-  select.append(new Option('Choose an app…', ''));
+  select.append(new Option('Choose an app… 请选择应用…', ''));
   for (const a of apps) select.append(new Option(a.name, a.id));
   const match = apps.find((a) => a.id.toLowerCase() === wantedApp);
   if (match) select.value = match.id;
@@ -53,7 +53,7 @@ function showAppLink() {
     if (app.url) {
       const a = document.createElement('a');
       a.href = app.url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'Open app';
+      a.textContent = 'Open app 打开应用';
       appLink.append(a);
     }
   } else {
@@ -72,7 +72,7 @@ function clearForm() {
 
 document.getElementById('clear').addEventListener('click', () => {
   const dirty = ['email', 'title', 'details'].some((id) => form[id].value.trim());
-  if (!dirty || confirm('Clear everything you typed?')) clearForm();
+  if (!dirty || confirm('Clear everything you typed?\n要清空所有已填写的内容吗？')) clearForm();
 });
 
 document.getElementById('cancel').addEventListener('click', () => {
@@ -97,20 +97,20 @@ form.addEventListener('submit', async (ev) => {
     details: form.details.value.trim(),
     website: form.website.value,
   };
-  if (!data.app) return setStatus('Please choose an app.', 'error'), select.focus();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return setStatus('Please enter a valid email.', 'error'), form.email.focus();
-  if (!data.title) return setStatus('Please add a title.', 'error'), form.title.focus();
-  if (!data.details) return setStatus('Please describe your request.', 'error'), form.details.focus();
+  if (!data.app) return setStatus('Please choose an app. 请选择应用。', 'error'), select.focus();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return setStatus('Please enter a valid email. 请输入有效的电子邮箱。', 'error'), form.email.focus();
+  if (!data.title) return setStatus('Please add a title. 请填写标题。', 'error'), form.title.focus();
+  if (!data.details) return setStatus('Please describe your request. 请填写详细说明。', 'error'), form.details.focus();
 
   submitBtn.disabled = true;
-  setStatus('Sending…');
+  setStatus('Sending… 正在发送…');
   try {
     await api('submit', data);
     if (typeof gtag === 'function') gtag('event', 'feature_request', { app: data.app });
     clearForm();
-    setStatus('Thanks! Your request has been sent.', 'ok');
+    setStatus('Thanks! Your request has been sent. 谢谢！你的建议已发送。', 'ok');
   } catch (e) {
-    setStatus(`Sorry, it didn't send: ${e.message}`, 'error');
+    setStatus(`Sorry, it didn't send. 发送失败。${e.message}`, 'error');
   } finally {
     submitBtn.disabled = false;
   }

@@ -27,8 +27,8 @@ export function setupEditor(root) {
 
   function link() {
     const { selectionStart: s, selectionEnd: e, value } = textarea;
-    const text = value.slice(s, e) || 'link text';
-    let url = window.prompt('Link address (https://…)', 'https://');
+    const text = value.slice(s, e) || 'link text 链接文字';
+    let url = window.prompt('Link address 链接地址 (https://…)', 'https://');
     if (!url || url === 'https://') return textarea.focus();
     if (!/^(https?:\/\/|mailto:)/i.test(url)) url = 'https://' + url;
     const md = `[${text}](${url})`;
@@ -59,7 +59,7 @@ export function setupEditor(root) {
     if (isPreview) {
       preview.innerHTML = textarea.value.trim()
         ? renderMarkdown(textarea.value)
-        : '<p class="muted">Nothing to preview yet.</p>';
+        : '<p class="muted">Nothing to preview yet. 还没有内容。</p>';
     }
     preview.hidden = !isPreview;
     textarea.hidden = isPreview;

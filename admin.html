@@ -12,58 +12,58 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Feature Request · Admin</title>
+  <title>Feature Request · Admin 管理</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="card">
     <header>
-      <h1>Admin</h1>
-      <p class="muted">Choose which apps appear on the form and where requests are emailed.</p>
+      <h1>Admin <span class="zh">管理</span></h1>
+      <p class="muted">Choose which apps appear on the form and where requests are emailed.<br>选择表单中显示哪些应用，以及建议发送到哪个邮箱。</p>
     </header>
 
     <form id="login">
-      <label for="password">Admin password</label>
+      <label for="password">Admin password <span class="zh">管理密码</span></label>
       <input id="password" type="password" autocomplete="current-password" required>
       <div class="actions">
-        <button class="btn primary" type="submit">Sign in</button>
+        <button class="btn primary" type="submit">Sign in 登录</button>
       </div>
     </form>
 
     <form id="settings" hidden>
       <div class="row-head">
-        <label>Apps</label>
+        <label>Apps <span class="zh">应用</span></label>
         <span class="small-actions">
-          <button type="button" class="link-btn" id="all">All</button> ·
-          <button type="button" class="link-btn" id="none">None</button>
+          <button type="button" class="link-btn" id="all">All 全选</button> ·
+          <button type="button" class="link-btn" id="none">None 全不选</button>
         </span>
       </div>
-      <p class="hint">Any of your public repos that links to this form is found automatically.
+      <p class="hint">Any of your public repos that links to this form is found automatically.<br>任何链接到本表单的公开仓库都会被自动找到。
         <span id="scanned"></span></p>
       <ul id="app-list" class="app-list"></ul>
 
-      <label for="to-email">Send requests to</label>
+      <label for="to-email">Send requests to <span class="zh">建议发送到</span></label>
       <input id="to-email" type="email" placeholder="you@example.com" required>
-      <p class="hint">Visitors never see this address. It is stored only in your Apps Script.</p>
+      <p class="hint">Visitors never see this address. It is stored only in your Apps Script.<br>访客看不到这个地址，它只保存在你的 Apps Script 里。</p>
 
       <p id="status" class="status" role="status" aria-live="polite"></p>
 
       <div class="actions">
-        <button type="button" class="btn ghost" id="rescan" title="Run the repo scan now">Rescan repos</button>
-        <button type="button" class="btn ghost" id="logout">Sign out</button>
-        <button type="submit" class="btn primary">Save</button>
+        <button type="button" class="btn ghost" id="rescan" title="Run the repo scan now 立即扫描仓库">Rescan repos 重新扫描</button>
+        <button type="button" class="btn ghost" id="logout">Sign out 退出</button>
+        <button type="submit" class="btn primary">Save 保存</button>
       </div>
     </form>
 
     <details class="howto">
-      <summary>How to add an app</summary>
-      <p>Put a link to this form anywhere in the app's repo (README, HTML, code), ideally with the app named:</p>
+      <summary>How to add an app 如何添加应用</summary>
+      <p>Put a link to this form anywhere in the app's repo (README, HTML, code), ideally with the app named:<br>在应用的仓库里（README、网页或代码）任意位置放一个指向本表单的链接，最好带上应用名称：</p>
       <code id="example-link"></code>
-      <p>The repo scan runs daily (or press <b>Rescan repos</b>). New apps show up here with a <span class="badge">new</span> tag; tick them to show them to visitors.</p>
+      <p>The repo scan runs daily (or press <b>Rescan repos</b>). New apps show up here with a <span class="badge">new</span> tag; tick them to show them to visitors.<br>每天会自动扫描一次（也可以点<b>重新扫描</b>）。新应用会带 <span class="badge">new</span> 标记出现在这里，勾选后访客就能看到。</p>
     </details>
   </main>
-  <footer><a href="./">Back to form</a></footer>
+  <footer><a href="./">Back to form 返回表单</a></footer>
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>
