@@ -1,4 +1,4 @@
-import { WORKER_URL } from './config.js';
+import { api as call } from './config.js';
 
 const login = document.getElementById('login');
 const settings = document.getElementById('settings');
@@ -18,18 +18,13 @@ function setStatus(msg, kind = '') {
   statusEl.className = 'status ' + kind;
 }
 
-async function api(path, options = {}) {
-  const res = await fetch(`${WORKER_URL}${path}`, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${password}`, ...options.headers },
-  });
-  const out = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const err = new Error(out.error || `Error ${res.status}`);
-    err.status = res.status;
-    throw err;
+async function api(action, data = {}) {
+  try {
+    return await call(action, { ...data, password });
+  } catch (e) {
+    if (/wrong password/i.test(e.message)) e.status = 401;
+    throw e;
   }
-  return out;
 }
 
 function render(cfg) {
@@ -73,7 +68,7 @@ async function open() {
   try {
     const [all, cfg] = await Promise.all([
       fetch('apps.json', { cache: 'no-cache' }).then((r) => r.json()),
-      api('/admin/settings'),
+      api('getSettings'),
     ]);
     apps = all.apps || [];
     document.getElementById('scanned').textContent = all.generated
@@ -91,7 +86,7 @@ async function open() {
       setStatus('');
       alertLogin('Wrong password.');
     } else {
-      alertLogin(`Couldn't reach the Worker: ${e.message}`);
+      alertLogin(`Couldn't reach the backend: ${e.message}`);
     }
   }
 }
@@ -120,10 +115,7 @@ settings.addEventListener('submit', async (ev) => {
   const enabled = [...list.querySelectorAll('input:checked')].map((c) => c.value);
   setStatus('Saving…');
   try {
-    const cfg = await api('/admin/settings', {
-      method: 'PUT',
-      body: JSON.stringify({ enabled, email, known: apps.map((a) => a.id) }),
-    });
+    const cfg = await api('saveSettings', { enabled, email, known: apps.map((a) => a.id) });
     render(cfg);
     setStatus('Saved.', 'ok');
   } catch (e) {
@@ -144,7 +136,7 @@ document.getElementById('logout').addEventListener('click', () => {
 document.getElementById('rescan').addEventListener('click', async () => {
   setStatus('Starting scan…');
   try {
-    await api('/admin/rescan', { method: 'POST' });
+    await api('rescan');
     setStatus('Scan started. New apps appear here in about two minutes (reload the page).', 'ok');
   } catch (e) {
     setStatus(`Couldn't start the scan: ${e.message}`, 'error');

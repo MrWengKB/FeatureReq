@@ -1,4 +1,4 @@
-import { WORKER_URL } from './config.js';
+import { api } from './config.js';
 import { setupEditor } from './editor.js';
 
 const form = document.getElementById('request-form');
@@ -21,7 +21,7 @@ async function loadApps() {
   try {
     const [all, enabled] = await Promise.all([
       fetch('apps.json', { cache: 'no-cache' }).then((r) => r.json()),
-      fetch(`${WORKER_URL}/apps`).then((r) => (r.ok ? r.json() : { enabled: [] })),
+      api('apps').catch((e) => (console.error(e), { enabled: [] })),
     ]);
     const on = new Set(enabled.enabled || []);
     apps = (all.apps || []).filter((a) => on.has(a.id));
@@ -105,13 +105,7 @@ form.addEventListener('submit', async (ev) => {
   submitBtn.disabled = true;
   setStatus('Sending…');
   try {
-    const res = await fetch(`${WORKER_URL}/submit`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(out.error || `Error ${res.status}`);
+    await api('submit', data);
     if (typeof gtag === 'function') gtag('event', 'feature_request', { app: data.app });
     clearForm();
     setStatus('Thanks! Your request has been sent.', 'ok');

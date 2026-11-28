@@ -12,7 +12,7 @@ One form for all my apps, instead of one Google Form per app.
 | --- | --- |
 | `index.html` | Visitor form: app dropdown, email, title, request details (Bold / Italic / Underline / Link editor with preview), Cancel / Clear / Submit. |
 | `admin.html` | Password-protected. Tick which apps show on the form and set the address requests are emailed to. |
-| `worker/worker.js` | Cloudflare Worker. Keeps the settings in KV and sends each request through Resend. The admin email is stored only here, never in the website. Has a honeypot and a 5-per-hour-per-IP limit. |
+| `apps-script/Code.gs` | Google Apps Script web app. Keeps the settings in Script Properties and emails each request from your Google account (reply goes straight to the requester). The admin email is stored only here, never in the website. Honeypot plus 5 requests per sender and 40 in total per hour. |
 | `.github/workflows/scan-apps.yml` | Daily (and on demand) scan of all my public repos. Any repo whose files contain a link to `mrwengkb.github.io/FeatureReq` is added to `apps.json`. |
 
 ## Adding an app
@@ -28,21 +28,19 @@ https://mrwengkb.github.io/FeatureReq/?app=HanziQuery
 ## One-time setup
 
 1. **GitHub Pages:** repo Settings → Pages → Source: *Deploy from a branch*, `main`, `/ (root)`.
-2. **Resend** (free, 3,000 emails/month): sign up at https://resend.com and create an API key.
-   Without your own domain Resend only delivers to the address you signed up with, so use that address as the admin email (or verify a domain in Resend and set `FROM_EMAIL`).
-3. **Cloudflare Worker:**
-   1. Workers & Pages → Create → *Hello World* → name it `featurereq` → Deploy.
-   2. Edit code → paste all of `worker/worker.js` → Deploy.
-   3. Settings → Bindings → Add → KV namespace: variable name `SETTINGS`, namespace `featurereq-settings`.
-   4. Settings → Variables and Secrets → add **Secrets** `ADMIN_PASSWORD` (your choice) and `RESEND_API_KEY`.
-   (Or run `npx wrangler deploy` in `worker/` and `npx wrangler secret put …`.)
-4. Open the admin page, sign in, tick apps, enter the email, Save.
+2. **Apps Script backend:**
+   1. https://script.google.com → New project → paste all of `apps-script/Code.gs` → Save.
+   2. Project Settings (gear) → Script Properties → add `ADMIN_PASSWORD` (your choice).
+   3. Deploy → New deployment → *Web app*. Execute as: **Me**. Who has access: **Anyone**. Authorize.
+   4. Put the Web app URL (`…/exec`) in `js/config.js` → `API_URL`.
+3. Open the admin page, sign in, tick apps, check the email (defaults to your Google account), Save.
+
+Gmail accounts can send about 100 emails a day from Apps Script, plenty for feature requests.
 
 ### Optional
 
-- `GITHUB_TOKEN` secret on the Worker (fine-grained token, repo FeatureReq only, *Actions: Read and write*) makes the admin page's **Rescan repos** button work. Without it, use Actions → *Scan repos for apps* → Run workflow, or wait for the daily run.
-- `ALLOWED_ORIGINS` variable if the site moves away from `https://mrwengkb.github.io`.
-- If the Worker URL isn't `https://featurereq.wengkaibin.workers.dev`, change `js/config.js`.
+- `GITHUB_TOKEN` script property (fine-grained token, repo FeatureReq only, *Actions: Read and write*) makes the admin page's **Rescan repos** button work. Without it, use Actions → *Scan repos for apps* → Run workflow, or wait for the daily run.
+- After editing `Code.gs`: Deploy → Manage deployments → Edit → Version: *New version*, so the URL stays the same.
 
 ## Local preview
 
