@@ -1,1 +1,138 @@
-{ "generated": null, "apps": [] }
+{
+  "generated": "2026-11-28T06:32:23.062Z",
+  "apps": [
+    {
+      "id": "CLAdventure",
+      "name": "CLAdventure",
+      "description": "《大富翁》和《卡皮巴拉GO》结合体，回答问题闯关，不过运气也很重要！ (Chinese) Monopoly + Capybara GO. Answer questions to start a new day, but luck plays a role too!",
+      "url": "https://mrwengkb.github.io/CLAdventure/",
+      "repo": "https://github.com/MrWengKB/CLAdventure"
+    },
+    {
+      "id": "ClassHero",
+      "name": "ClassHero",
+      "description": "[Legacy] Task tracking, points system, reading records, leaderboard 【历史遗留】课堂英雄：追踪任务完成情况、加分、阅读打卡、排行榜",
+      "url": "https://mrwengkb.github.io/ClassHero/",
+      "repo": "https://github.com/MrWengKB/ClassHero"
+    },
+    {
+      "id": "ClassManager",
+      "name": "ClassManager",
+      "description": "A classroom management tool built and enhanced upon SeatManager and ClassHero. 课堂管家：建立于“排排坐”和“课堂英雄”基础上并拓展功能的课堂管理工具。",
+      "url": "https://mrwengkb.github.io/ClassManager/",
+      "repo": "https://github.com/MrWengKB/ClassManager"
+    },
+    {
+      "id": "CLMiner",
+      "name": "CLMiner",
+      "description": "练习华文的挖矿游戏 (Chinese) A mining game for self-study and practice",
+      "url": "https://mrwengkb.github.io/CLMiner/",
+      "repo": "https://github.com/MrWengKB/CLMiner"
+    },
+    {
+      "id": "CompoMarker",
+      "name": "CompoMarker",
+      "description": "拍摄手写作文，识别文字并批改。需要有自己的接口密钥(API Key)。 (Chinese) Recognize and grade handwritten compositions. Needs your own API Key.",
+      "url": "https://mrwengkb.github.io/CompoMarker/",
+      "repo": "https://github.com/MrWengKB/CompoMarker"
+    },
+    {
+      "id": "ELAdventure",
+      "name": "ELAdventure",
+      "description": "Monopoly + Capybara GO. Answer questions to start a new day, but luck plays a role too!",
+      "url": "https://mrwengkb.github.io/ELAdventure/",
+      "repo": "https://github.com/MrWengKB/ELAdventure"
+    },
+    {
+      "id": "ELMiner",
+      "name": "ELMiner",
+      "description": "A mining game for self-study and practice",
+      "url": "https://mrwengkb.github.io/ELMiner/",
+      "repo": "https://github.com/MrWengKB/ELMiner"
+    },
+    {
+      "id": "HanziBattle",
+      "name": "HanziBattle",
+      "description": "汉字对决：答对就有糖果吃！🍬🍭🍰 (Chinese) Character battles: answer correctly to win candies!",
+      "url": "https://mrwengkb.github.io/HanziBattle/",
+      "repo": "https://github.com/MrWengKB/HanziBattle"
+    },
+    {
+      "id": "HanziBomb",
+      "name": "HanziBomb",
+      "description": "汉字炸弹：根据拼音点选正确的汉字以消除炸弹。 (Chinese) Remove that bomb with the correct Chinese character",
+      "url": "https://mrwengkb.github.io/HanziBomb/",
+      "repo": "https://github.com/MrWengKB/HanziBomb"
+    },
+    {
+      "id": "HanziMatch",
+      "name": "HanziMatch",
+      "description": "汉字拼音配对游戏 (Chinese) Match a character with its hanyu pinyin.",
+      "url": "https://mrwengkb.github.io/HanziMatch/",
+      "repo": "https://github.com/MrWengKB/HanziMatch"
+    },
+    {
+      "id": "HanziQuery",
+      "name": "HanziQuery",
+      "description": "小学华文识读字查询系统（欢乐伙伴2.0） Chinese characters query system (for 2024 new syllabus)",
+      "url": "https://mrwengkb.github.io/HanziQuery/",
+      "repo": "https://github.com/MrWengKB/HanziQuery"
+    },
+    {
+      "id": "HoneycombWar",
+      "name": "HoneycombWar",
+      "description": "A turn-based board game on a hexagon board. 蜂窝战争：回合制策略棋盘类游戏。",
+      "url": "https://mrwengkb.github.io/HoneycombWar/",
+      "repo": "https://github.com/MrWengKB/HoneycombWar"
+    },
+    {
+      "id": "iSubmit",
+      "name": "iSubmit",
+      "description": "让学生提交作业而不会看到同学的作业。 Work submission portal where students cannot view their classmates' submissions.",
+      "url": "https://mrwengkb.github.io/iSubmit/",
+      "repo": "https://github.com/MrWengKB/iSubmit"
+    },
+    {
+      "id": "OracleMatch",
+      "name": "OracleMatch",
+      "description": "汉字小时候：你认识它们吗？ (Chinese) Do you recognize the characters in their youth?",
+      "url": "https://mrwengkb.github.io/OracleMatch/",
+      "repo": "https://github.com/MrWengKB/OracleMatch"
+    },
+    {
+      "id": "PracRead",
+      "name": "PracRead",
+      "description": "朗读练习，自动打分 （Chinese) Reading practice with auto-grading",
+      "url": "https://mrwengkb.github.io/PracRead/",
+      "repo": "https://github.com/MrWengKB/PracRead"
+    },
+    {
+      "id": "Prompter",
+      "name": "Prompter",
+      "description": "填写参数以生成提示语。Generate prompts using parameters. ",
+      "url": "https://mrwengkb.github.io/Prompter/",
+      "repo": "https://github.com/MrWengKB/Prompter"
+    },
+    {
+      "id": "SeatManager",
+      "name": "SeatManager",
+      "description": "[Legacy] Import a class list and start planning seats and groups. 【历史遗留】排排坐：导入班级名单，计划座位和分组。",
+      "url": "https://mrwengkb.github.io/SeatManager/",
+      "repo": "https://github.com/MrWengKB/SeatManager"
+    },
+    {
+      "id": "StoryBox",
+      "name": "StoryBox",
+      "description": "故事盒子：从Google Drive打开绘本或故事书的PDF，实现全屏阅读、翻页动画等。 (Chinese) Open PDF story books from Google Drive and read it like a pro.",
+      "url": "https://mrwengkb.github.io/StoryBox/",
+      "repo": "https://github.com/MrWengKB/StoryBox"
+    },
+    {
+      "id": "Unscramble",
+      "name": "Unscramble",
+      "description": "将词语排列成通顺的句子。 (Chinese) Unscramble the words to form a sentence.",
+      "url": "https://mrwengkb.github.io/Unscramble/",
+      "repo": "https://github.com/MrWengKB/Unscramble"
+    }
+  ]
+}
