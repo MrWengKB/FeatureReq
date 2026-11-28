@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LVJJ4GY9FC');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Feature Request · Admin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Admin</h1>
+      <p class="muted">Choose which apps appear on the form and where requests are emailed.</p>
+    </header>
+
+    <form id="login">
+      <label for="password">Admin password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="actions">
+        <button class="btn primary" type="submit">Sign in</button>
+      </div>
+    </form>
+
+    <form id="settings" hidden>
+      <div class="row-head">
+        <label>Apps</label>
+        <span class="small-actions">
+          <button type="button" class="link-btn" id="all">All</button> ·
+          <button type="button" class="link-btn" id="none">None</button>
+        </span>
+      </div>
+      <p class="hint">Any of your public repos that links to this form is found automatically.
+        <span id="scanned"></span></p>
+      <ul id="app-list" class="app-list"></ul>
+
+      <label for="to-email">Send requests to</label>
+      <input id="to-email" type="email" placeholder="you@example.com" required>
+      <p class="hint">Visitors never see this address. It is stored only in the Cloudflare Worker.</p>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="rescan" title="Run the repo scan now">Rescan repos</button>
+        <button type="button" class="btn ghost" id="logout">Sign out</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+
+    <details class="howto">
+      <summary>How to add an app</summary>
+      <p>Put a link to this form anywhere in the app's repo (README, HTML, code), ideally with the app named:</p>
+      <code id="example-link"></code>
+      <p>The repo scan runs daily (or press <b>Rescan repos</b>). New apps show up here with a <span class="badge">new</span> tag; tick them to show them to visitors.</p>
+    </details>
+  </main>
+  <footer><a href="./">Back to form</a></footer>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

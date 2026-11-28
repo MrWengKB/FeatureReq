@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LVJJ4GY9FC');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feature Request</title>
+  <meta name="description" content="Request a feature for one of Kevin's apps.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Feature Request</h1>
+      <p class="muted">Not all wishes can be granted, but every one is read.</p>
+    </header>
+
+    <form id="request-form" novalidate>
+      <label for="app">App</label>
+      <select id="app" name="app" required>
+        <option value="">Loading apps…</option>
+      </select>
+      <p id="app-link" class="hint" hidden></p>
+
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200"
+             placeholder="you@example.com" required>
+
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" maxlength="150"
+             placeholder="A short summary of your idea" required>
+
+      <label for="details">Request details</label>
+      <div class="md-editor" id="editor">
+        <div class="md-toolbar" role="toolbar" aria-label="Formatting">
+          <button type="button" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+          <button type="button" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+          <button type="button" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+          <button type="button" data-cmd="link" title="Link (Ctrl+K)">🔗</button>
+          <span class="spacer"></span>
+          <button type="button" class="tab" data-tab="write" aria-selected="true">Write</button>
+          <button type="button" class="tab" data-tab="preview" aria-selected="false">Preview</button>
+        </div>
+        <textarea id="details" name="details" rows="9" maxlength="10000"
+                  placeholder="What would you like the app to do? Why would it help?" required></textarea>
+        <div class="md-preview" hidden></div>
+      </div>
+
+      <!-- Honeypot: real people never see or fill this. -->
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" id="cancel" class="btn ghost">Cancel</button>
+        <button type="button" id="clear" class="btn ghost">Clear</button>
+        <button type="submit" id="submit" class="btn primary">Submit</button>
+      </div>
+    </form>
+  </main>
+  <footer><a href="admin.html">Admin</a></footer>
+  <script type="module" src="js/visitor.js"></script>
+</body>
+</html>

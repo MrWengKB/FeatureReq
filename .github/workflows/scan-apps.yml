@@ -1,0 +1,44 @@
+name: Scan repos for apps
+
+on:
+  schedule:
+    - cron: '17 19 * * *'   # daily, 3:17 AM Singapore time
+  workflow_dispatch:         # "Run workflow" button and the admin page's Rescan button
+  repository_dispatch:
+    types: [scan]
+  push:
+    branches: [main]
+    paths: ['scripts/scan-apps.mjs', '.github/workflows/scan-apps.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-apps
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Find repos that link to the form
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          SELF_REPO: ${{ github.event.repository.name }}
+        run: node scripts/scan-apps.mjs
+      - name: Commit apps.json if it changed
+        run: |
+          if git diff --quiet -- apps.json; then
+            echo "apps.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          git commit -m "Update apps list"
+          git push

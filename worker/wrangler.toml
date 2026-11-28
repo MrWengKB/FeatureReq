@@ -1,0 +1,9 @@
+# Optional: deploy from the command line with `npx wrangler deploy` inside this folder.
+# Pasting worker.js into the Cloudflare dashboard works just as well (see README).
+name = "featurereq"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "SETTINGS"
+id = "4211031bae814183b6b19ef6788c8c40"
