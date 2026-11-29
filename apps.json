@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T06:32:23.062Z",
+  "generated": "2026-11-29T13:10:50.337Z",
   "apps": [
     {
       "id": "CLAdventure",
@@ -84,6 +84,13 @@
       "description": "A turn-based board game on a hexagon board. 蜂窝战争：回合制策略棋盘类游戏。",
       "url": "https://mrwengkb.github.io/HoneycombWar/",
       "repo": "https://github.com/MrWengKB/HoneycombWar"
+    },
+    {
+      "id": "Humanitas",
+      "name": "Humanitas",
+      "description": "Guide a single people from a band of a few dozen hunter-gatherers to a civilization that builds artificial intelligence. 引领一个民族，从几十人的狩猎采集部落，发展成能够创造人工智能的现代文明。",
+      "url": "https://mrwengkb.github.io/Humanitas/",
+      "repo": "https://github.com/MrWengKB/Humanitas"
     },
     {
       "id": "iSubmit",
