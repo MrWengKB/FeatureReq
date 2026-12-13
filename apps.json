@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T13:10:50.337Z",
+  "generated": "2026-12-13T07:16:05.860Z",
   "apps": [
     {
       "id": "CLAdventure",
@@ -140,6 +140,13 @@
       "description": "将词语排列成通顺的句子。 (Chinese) Unscramble the words to form a sentence.",
       "url": "https://mrwengkb.github.io/Unscramble/",
       "repo": "https://github.com/MrWengKB/Unscramble"
+    },
+    {
+      "id": "WorldChronicles",
+      "name": "WorldChronicles",
+      "description": "一张表，横看世界各地，竖看万年历史。 One table: the world across, history down.",
+      "url": "https://mrwengkb.github.io/WorldChronicles/",
+      "repo": "https://github.com/MrWengKB/WorldChronicles"
     }
   ]
 }
