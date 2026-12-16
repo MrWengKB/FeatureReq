@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T07:16:05.860Z",
+  "generated": "2026-12-16T07:26:14.219Z",
   "apps": [
     {
       "id": "CLAdventure",
@@ -98,6 +98,13 @@
       "description": "让学生提交作业而不会看到同学的作业。 Work submission portal where students cannot view their classmates' submissions.",
       "url": "https://mrwengkb.github.io/iSubmit/",
       "repo": "https://github.com/MrWengKB/iSubmit"
+    },
+    {
+      "id": "LuXun",
+      "name": "LuXun",
+      "description": "寒星闇故園：魯迅全集與年表",
+      "url": "https://mrwengkb.github.io/LuXun/",
+      "repo": "https://github.com/MrWengKB/LuXun"
     },
     {
       "id": "OracleMatch",
