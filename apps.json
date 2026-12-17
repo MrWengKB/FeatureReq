@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T07:26:14.219Z",
+  "generated": "2026-12-17T00:58:03.929Z",
   "apps": [
     {
       "id": "CLAdventure",
@@ -102,7 +102,7 @@
     {
       "id": "LuXun",
       "name": "LuXun",
-      "description": "寒星闇故園：魯迅全集與年表",
+      "description": "寒星闇故園：魯迅全集（一九三八年版二十卷結構＋補遺）、魯迅小傳、魯迅年譜（1881–1936 每年一頁）、魯迅日記。",
       "url": "https://mrwengkb.github.io/LuXun/",
       "repo": "https://github.com/MrWengKB/LuXun"
     },
