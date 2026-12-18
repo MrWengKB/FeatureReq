@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T00:58:03.929Z",
+  "generated": "2026-12-18T22:52:04.801Z",
   "apps": [
     {
       "id": "CLAdventure",
@@ -75,7 +75,7 @@
       "id": "HanziQuery",
       "name": "HanziQuery",
       "description": "小学华文识读字查询系统（欢乐伙伴2.0） Chinese characters query system (for 2024 new syllabus)",
-      "url": "https://mrwengkb.github.io/HanziQuery/",
+      "url": "https://hanziquery.mrwengkb.com",
       "repo": "https://github.com/MrWengKB/HanziQuery"
     },
     {
@@ -103,7 +103,7 @@
       "id": "LuXun",
       "name": "LuXun",
       "description": "寒星闇故園：魯迅全集（一九三八年版二十卷結構＋補遺）、魯迅小傳、魯迅年譜（1881–1936 每年一頁）、魯迅日記。",
-      "url": "https://mrwengkb.github.io/LuXun/",
+      "url": "https://luxun.mrwengkb.com",
       "repo": "https://github.com/MrWengKB/LuXun"
     },
     {
