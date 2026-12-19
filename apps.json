@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T22:52:04.801Z",
+  "generated": "2026-12-19T07:23:56.211Z",
   "apps": [
     {
       "id": "CLAdventure",
@@ -70,6 +70,13 @@
       "description": "汉字拼音配对游戏 (Chinese) Match a character with its hanyu pinyin.",
       "url": "https://mrwengkb.github.io/HanziMatch/",
       "repo": "https://github.com/MrWengKB/HanziMatch"
+    },
+    {
+      "id": "HanziMochi",
+      "name": "HanziMochi",
+      "description": "字圆圆小伙伴们的冒险 (Chinese) Recruit mochis to pass the level!",
+      "url": "https://hanzimochi.mrwengkb.com",
+      "repo": "https://github.com/MrWengKB/HanziMochi"
     },
     {
       "id": "HanziQuery",
